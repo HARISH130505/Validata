@@ -123,6 +123,32 @@ npm start
 
 ---
 
+## 📋 Required Columns
+
+Your CSV must include these fields (in any order):
+- `order_id`
+- `customer_name`
+- `phone`
+- `country_code`
+- `transaction_date`
+- `transaction_time`
+- `payment_mode`
+- `product_name`
+- `quantity`
+- `amount`
+
+### Column Naming Flexibility
+
+The platform is **flexible with column naming**:
+- ✅ Accept spaces or underscores: `Order ID` or `order_id` both work
+- ✅ Any capitalization: `CUSTOMER_NAME`, `Customer Name`, `customer name` all work
+- ✅ Extra columns are allowed and ignored
+- ❌ Missing required columns will cause validation errors
+
+The system automatically normalizes headers to lowercase with underscores for matching.
+
+---
+
 ## 📋 Validation Rules
 
 ### Phone
@@ -144,7 +170,9 @@ Accepted: `YYYY-MM-DD` · `DD/MM/YYYY` · `MM/DD/YYYY`
 Accepted: `HH:mm` · `HH:mm:ss`
 
 ### Payment Modes
-Accepted: `cash` · `card` · `upi` · `online` · `net_banking` · `credit_card` · `debit_card` · `wallet`
+Accepted: `cash` · `card` · `upi` · `online` · `net banking` · `credit card` · `debit card` · `wallet` · `paynow`
+
+*Case-insensitive (accepts any capitalization: "Credit Card", "credit card", "CREDIT CARD", etc.)*
 
 ---
 
